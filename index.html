@@ -182,4 +182,30 @@ function quiz(i){
 }
 home();
 const sp=document.getElementById('splash'),hide=()=>{sp.style.opacity=0;setTimeout(()=>sp.remove(),500)};sp.onclick=hide;setTimeout(hide,3200);
-</script></body></html>
+</script><script>
+(function(){
+const LIST='https://subratadigitalsahayak-cyber.github.io/MCQ/allowed.txt';
+const get=k=>{try{return localStorage.getItem(k)}catch(e){return null}},put=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+let id=get('mcqid');
+if(!id){const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',r=crypto.getRandomValues(new Uint8Array(8));id='MCQ-'+Array.from(r,(x,i)=>(i==4?'-':'')+A[x%32]).join('');put('mcqid',id)}
+const g=document.createElement('div');g.id='gate';
+g.style.cssText='position:fixed;inset:0;z-index:15;display:flex;flex-direction:column;gap:12px;align-items:center;justify-content:center;text-align:center;padding:24px;background:#0b3d4a;color:#fff';
+g.innerHTML='<h2>🔒 Permission needed</h2><div>Send this ID to Subrata Panda</div><input readonly style="font:700 22px monospace;text-align:center;width:100%;max-width:320px;padding:12px;border-radius:10px;border:0"><button>Copy ID</button><button>Check again</button><div></div>';
+const q=g.querySelector('input'),b=g.querySelectorAll('button'),m=g.lastChild;q.value=id;
+b[0].onclick=()=>{q.select();document.execCommand('copy');m.textContent='ID copied.'};
+let open=get('mcqok')==='1';
+if(!open)document.body.appendChild(g);
+async function check(){
+  m.textContent='Checking…';
+  try{
+    const res=await fetch(LIST+'?t='+Date.now(),{cache:'no-store'});
+    if(!res.ok&&res.status!==404)throw 0;
+    const ok=res.ok&&(await res.text()).split('\n').some(l=>l.split('#')[0].trim()===id);
+    put('mcqok',ok?'1':'0');
+    if(ok)g.remove();else{document.body.appendChild(g);m.textContent='Not allowed yet.'}
+  }catch(e){m.textContent='Connect to the internet and try again.'}
+}
+b[1].onclick=check;check();
+})();
+</script>
+</body></html>
