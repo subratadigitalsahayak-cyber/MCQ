@@ -56,14 +56,16 @@ function home(){
   const d=el('div','',app,'card sub');d.style.setProperty('--k','#0f766e');el('span','💻',d,'ico');el('b','DCST',d);el('br','',d);el('small','Department of Computer Science & Technology',d);el('br','',d);
   btn('Open →',()=>{DEP=0;panel()},d);d.onclick=e=>{if(!e.target.closest('button')){DEP=0;panel()}};
   const g=el('div','',app,'card sub');g.style.setProperty('--k','#9a4d32');el('span','🏛️',g,'ico');el('b','Architecture',g);el('br','',g);el('small','Department of Architecture',g);el('br','',g);
-  btn('Open →',()=>{DEP=1;panel()},g);g.onclick=e=>{if(!e.target.closest('button')){DEP=1;panel()}};
+  btn('Open →',()=>{DEP=1;panel()},g);
+  const m=el('div','',app,'card sub');m.style.setProperty('--k','#1d5f8a');el('span','⚙️',m,'ico');el('b','DME',m);el('br','',m);el('small','Department of Mechanical Engineering',m);el('br','',m);
+  btn('Open →',()=>{DEP=2;panel()},m);m.onclick=e=>{if(!e.target.closest('button')){DEP=2;panel()}};g.onclick=e=>{if(!e.target.closest('button')){DEP=1;panel()}};
   const f=el('footer');el('small','✦ Created by ✦',f);el('div','Subrata Panda',f,'name');el('div','Department of Computer Science & Technology',f,'dept');
   el('div','3rd Year · 5th Semester',f,'dept');el('b','Raja Ranjit Kishore Government Polytechnic College 🎓',f);
   el('div','“Study a little every day, and the exam becomes just another day.” 📚',app,'card quote');
 }
 function panel(){
   app.textContent='';scrollTo(0,0);
-  btn('← Departments',home);el('h2',(DEP?'Architecture':'DCST')+' · MCQ Panel');
+  btn('← Departments',home);el('h2',['DCST','Architecture','DME'][DEP]+' · MCQ Panel');if(DEP===2)el('div','Subjects coming soon.',app,'card');
   const K=['#0f766e','#b7791f','#1d5f8a','#9a4d32','#4d7c0f'],I=['🎨','📡','🌐','⚙️','🔌'];
   S.forEach((s,i)=>{
     if((i>4?1:0)!==DEP)return;
