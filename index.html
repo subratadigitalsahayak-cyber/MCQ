@@ -67,6 +67,32 @@ button:active{transform:scale(.96)}
 .hm header button.new{position:relative}.hm header button.new:after{content:'';position:absolute;top:4px;right:4px;width:10px;height:10px;border-radius:50%;background:#ff4d4f}
 .dots{text-align:center}.dots i{display:inline-block;width:9px;height:9px;border-radius:50%;background:#ccc;margin:0 5px}.dots i.on{background:#00473a}
 .rec{display:flex;justify-content:space-between;align-items:center;gap:8px}.hm .rec button{padding:8px 12px;font-size:18px}
+
+body.g{background:#fdfbf3;color:#0b2b1c}
+body.g #app{position:relative;padding:14px 14px 100px;max-width:600px;overflow:hidden}
+body.g #app:before{content:'';position:absolute;top:-90px;left:-30%;width:160%;height:170px;border-radius:50%;border-bottom:10px solid #f7c325;background:linear-gradient(90deg,#0a5c25,#3fa62c,#0a5c25);z-index:-1}
+body.g #app{isolation:isolate}
+body.g #app>button:not(.o){background:linear-gradient(#18822f,#065a1f);border:3px solid #f7d046;color:#fff;font-weight:700;box-shadow:0 4px 8px #0004;padding:10px 20px}
+.art{position:absolute;top:10px;right:10px;font-size:30px;pointer-events:none}.art span{font-size:46px}
+body.g h2,body.g h3{text-align:center;color:#064b1f;font-family:Georgia,serif;margin:22px 0 8px}body.g h2{font-size:26px}
+body.g h3{background:#ffefa8;border:2px solid #f7c325;border-radius:99px;font-size:16px;padding:8px;margin:10px 40px}
+body.g h2+small{display:block;text-align:center;font-style:italic;color:#0a6b2a}
+body.g .card{background:#fff;color:#0b2b1c;border:1px solid #e6e2d0;border-radius:20px;box-shadow:0 6px 14px #0002}
+body.g .sub{display:grid;grid-template-columns:62px 1fr auto;align-items:center;column-gap:10px;border-left:12px solid var(--k);cursor:pointer}
+body.g .sub br{display:none}body.g .sub .ico{grid-column:1;grid-row:1/3;float:none;font-size:44px}
+body.g .sub b{grid-column:2;grid-row:1;font-size:17px}body.g .sub small{grid-column:2;grid-row:2;color:#333}
+body.g .sub button{grid-column:3;grid-row:1/3;background:linear-gradient(#1c8a34,#055a1d);color:#fff;font-weight:700;white-space:nowrap}
+body.g .sub:active,body.g button.o:active{transform:scale(.97)}
+.qc u{float:left;text-decoration:none;background:linear-gradient(#18912f,#06601f);color:#fff;font:800 20px Georgia,serif;border-radius:12px 12px 12px 2px;padding:8px 12px;margin:0 10px 6px 0;border-bottom:3px solid #f7c325}
+.qc{border:2px solid #1c8a34!important;font-weight:700;min-height:56px}.qc>b{display:block;min-height:46px}
+body.g button.o,body.g .opt{display:flex;align-items:center;gap:12px;width:100%;box-sizing:border-box;text-align:left;background:#fff;color:#13122e;border:1.5px solid #ddd;border-radius:99px;padding:10px 12px;margin:9px 0;font-weight:500;box-shadow:0 3px 6px #0001;clear:both}
+.opt i,button.o i{flex:none;width:34px;height:34px;border-radius:50%;background:#e9e8f2;color:#13122e;display:grid;place-items:center;font:800 17px system-ui}
+.opt span,button.o span{flex:1}.opt em{font-style:normal;background:#119c2e;color:#fff;border-radius:50%;width:28px;height:28px;display:grid;place-items:center}
+body.g .opt.ok,body.g button.o.ok{background:#d5f7ce;border:2px solid #25a52f}.ok i,button.o.sel i{background:#119c2e!important;color:#fff!important}
+body.g button.o.no{background:#ffdede;border-color:#d33}body.g button.o.sel{background:#d8f0ff;border:2px solid #0a6b2a}
+.end{margin:22px 16px 8px;padding:14px;text-align:center;background:linear-gradient(#0d6b28,#04471a);border:3px solid #f7d046;border-radius:40px;color:#fff;font:italic 700 19px Georgia,serif}.end b,.end em{color:#ffe14d}
+.gnav{position:fixed;left:0;right:0;bottom:0;display:flex;background:#06481b;border-top:4px solid #f7c325;border-radius:22px 22px 0 0;padding:4px 4px calc(4px + env(safe-area-inset-bottom,0px));z-index:9}
+.gnav button{flex:1;background:none;box-shadow:none;color:#fff;margin:0;padding:6px 0;font-size:20px}.gnav small{display:block;font-size:11px;color:#fff}
 </style></head><body><div id="splash"><i class="w t"></i><div class="logo"><svg viewBox="0 0 64 64" width="78%" aria-hidden="true"><path d="M32 8 4 20l28 12 28-12z" fill="#f2b134"/><path d="M16 29v11c8 7 24 7 32 0V29l-16 7z" fill="#00513f"/><path d="M56 22v18" stroke="#f2b134" stroke-width="3"/><circle cx="56" cy="43" r="4" fill="#f2b134"/><path d="M8 48q12-4 24 6 12-10 24-6" fill="none" stroke="#0b3d4a" stroke-width="4" stroke-linecap="round"/></svg></div><div class="ttl">MCQ <b>Practice</b></div><div class="star">———— ★ ————</div><em>Subrata Panda</em><div class="spin"></div><strong>Please Wait…</strong><small>Logging you in…</small><div class="pill">📖 │ <em>“Prepare Smart<br>Score High”</em></div><i class="w"></i></div><template id="logosrc"><svg viewBox="0 0 64 64" width="78%" aria-hidden="true"><path d="M32 8 4 20l28 12 28-12z" fill="#f2b134"/><path d="M16 29v11c8 7 24 7 32 0V29l-16 7z" fill="#00513f"/><path d="M56 22v18" stroke="#f2b134" stroke-width="3"/><circle cx="56" cy="43" r="4" fill="#f2b134"/><path d="M8 48q12-4 24 6 12-10 24-6" fill="none" stroke="#0b3d4a" stroke-width="4" stroke-linecap="round"/></svg></template><main id="app"></main>
 <script>
 const app=document.getElementById('app'),KEY='mcq1';
@@ -93,7 +119,7 @@ function screen(tab,inner){
   w.querySelectorAll('[data-t]').forEach(x=>x.onclick=()=>[home,progress,about,profile,notices,settings][x.dataset.t]());
   return w;
 }
-const VERSION='3.2',T={};
+const VERSION='3.3',T={};
 `Read first, then take the test|আগে পড়ুন, তারপর পরীক্ষা দিন|पहले पढ़ें, फिर परीक्षा दें
 Prepare Smart|বুদ্ধি করে পড়ুন|समझदारी से पढ़ें
 Score High|ভালো নম্বর পান|अच्छे अंक पाएँ
@@ -156,7 +182,7 @@ function tr(t){const n=['bn','hi'].indexOf(get('mcqlang'));if(n<0)return t;const
   m=k.match(/^(\d+) questions(.*)$/);return m?m[1]+' '+T.questions[n]+m[2]:t}
 function walk(x){if(x.nodeType===3){const v=tr(x.nodeValue);if(v!==x.nodeValue)x.nodeValue=v}else if(x.childNodes)x.childNodes.forEach(walk)}
 if(window.MutationObserver)new MutationObserver(r=>r.forEach(m=>m.type==='characterData'?walk(m.target):m.addedNodes.forEach(walk))).observe(document.body,{childList:true,subtree:true,characterData:true});
-function notices(){put('mcqseen',VERSION);screen(4,'<h2>Notifications</h2><div class="pc"><b>Version 3.2</b><br>DME: Power Engineering questions have been added.</div><div class="pc"><b>Version 3.1</b><br>Two new departments added: Civil and DEE. Their subjects are coming soon.</div><div class="pc"><b>Version 3.0 is here</b><br>New design, three languages, settings, help and a progress page with report card download.</div><div class="pc"><b>New department</b><br>Architecture with 7 subjects has been added.</div>')}
+function notices(){put('mcqseen',VERSION);screen(4,'<h2>Notifications</h2><div class="pc"><b>Version 3.3</b><br>New look for subjects, reading, quiz and exam pages.</div><div class="pc"><b>Version 3.2</b><br>DME: Power Engineering questions have been added.</div><div class="pc"><b>Version 3.1</b><br>Two new departments added: Civil and DEE. Their subjects are coming soon.</div><div class="pc"><b>Version 3.0 is here</b><br>New design, three languages, settings, help and a progress page with report card download.</div><div class="pc"><b>New department</b><br>Architecture with 7 subjects has been added.</div>')}
 function settings(){
   const w=screen(5,'<h2>Settings</h2>');
   const c=el('div','',w,'pc');el('b','Language',c);el('br','',c);
@@ -341,6 +367,24 @@ async function check(){
   }catch(e){m.textContent='Connect to the internet and try again.'}
 }
 b[1].onclick=()=>{put('mcqout','0');check()};check();
+})();
+</script>
+<script>
+(function(){
+const A=document.getElementById('app');
+const add=(cls,html,first)=>{const d=document.createElement('div');d.className=cls;d.innerHTML=html;A[first?'prepend':'append'](d);return d};
+function deco(){
+  const g=!A.querySelector('.hm')&&!!A.querySelector(':scope>button');
+  document.body.classList.toggle('g',g);if(!g)return;
+  const test=!!A.querySelector('button.o'),panel=!!A.querySelector('.sub');
+  if(!A.querySelector(':scope>.art'))add('art',test?'💡<span>🧑‍🎓</span>':'🌿<span>🎓📘</span>');
+  A.querySelectorAll('button.o:not([data-g]),.opt:not([data-g])').forEach(e=>{const m=e.textContent.match(/^([A-F])\) ([\s\S]*?)( ✅)?$/);if(!m)return;e.dataset.g=1;e.textContent='';
+    const i=document.createElement('i'),t=document.createElement('span');i.textContent=m[1];t.textContent=m[2];e.append(i,t);if(m[3]){const k=document.createElement('em');k.textContent='✔';e.append(k)}});
+  A.querySelectorAll('.card:not([data-g])').forEach(c=>{const x=c.querySelector(':scope>b')||(c.childNodes.length===1&&c);if(!x)return;const m=x.textContent.match(/^(\d+)\. ([\s\S]*)$/);if(!m)return;c.dataset.g=1;x.textContent=m[2];const n=document.createElement('u');n.textContent=m[1]+'.';c.prepend(n);c.classList.add('qc')});
+  const z=A.querySelector(':scope>.end');if(z){if(test&&A.lastElementChild!==z)A.append(z)}else add('end',test?'<em>Keep Going…<br><b>You Can Do It!</b></em>':'<em>Prepare • Execute • Practice</em>');
+  if(!test&&!A.querySelector(':scope>.gnav')){const n=add('gnav','');[['🏠','Home',home],['📈','My Progress',progress],['ℹ️','About',about],['👤','Profile',profile]].forEach(x=>{const b=document.createElement('button');b.innerHTML=x[0]+'<small>'+x[1]+'</small>';b.onclick=x[2];n.append(b)})}
+}
+new MutationObserver(deco).observe(A,{childList:true,subtree:true});
 })();
 </script>
 </body></html>
