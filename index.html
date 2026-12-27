@@ -67,14 +67,6 @@ button:active{transform:scale(.96)}
 .hm header button.new{position:relative}.hm header button.new:after{content:'';position:absolute;top:4px;right:4px;width:10px;height:10px;border-radius:50%;background:#ff4d4f}
 .dots{text-align:center}.dots i{display:inline-block;width:9px;height:9px;border-radius:50%;background:#ccc;margin:0 5px}.dots i.on{background:#00473a}
 .rec{display:flex;justify-content:space-between;align-items:center;gap:8px}.hm .rec button{padding:8px 12px;font-size:18px}
-.qa{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0 14px}.hm .qa button{display:flex;flex-direction:column;align-items:center;gap:6px;background:#fdf6e3;color:#00382d;border:1px solid #f0d9a0;border-radius:14px;padding:10px 3px;font-size:11px}
-.act{grid-template-columns:repeat(3,1fr)}.act div{background:#fdf6e3;border-top:4px solid #00473a;border-radius:14px;padding:10px 4px;text-align:center;font:700 11px system-ui}.act b{display:block;font-size:22px}
-.hm nav button.on{background:#f5b82e;color:#00382d;border-radius:18px}
-.hm nav button.ai{flex:none;width:66px;height:66px;margin-top:-28px;justify-content:center;border-radius:50%;background:#00473a;border:3px solid #f5b82e;box-shadow:0 0 18px #f5b82e;font-size:26px;gap:0;color:#fff}.ai span{font:700 12px system-ui}
-.agent{position:relative;margin:4px -16px 0;background:radial-gradient(circle at 50% 70%,#0a5b44,#001d17);color:#fff;text-align:center;min-height:calc(100vh - 70px)}
-.agent canvas{width:100%;max-height:72vh;object-fit:contain}.say{padding:0 16px;min-height:48px}.hint{font-size:12px;color:#f5b82e;padding:10px}
-.chat{position:absolute;left:10px;right:10px;bottom:10px;background:#00261eee;border:1px solid #f5b82e;border-radius:18px;padding:10px}
-.log{height:200px;overflow:auto;display:flex;flex-direction:column;gap:6px}.log div{padding:8px 10px;border-radius:12px;max-width:85%}.log .me{align-self:flex-end;background:#f5b82e;color:#00261e}.log .bot{align-self:flex-start;background:#0a5b44;text-align:left}
 </style></head><body><div id="splash"><i class="w t"></i><div class="logo"><svg viewBox="0 0 64 64" width="78%" aria-hidden="true"><path d="M32 8 4 20l28 12 28-12z" fill="#f2b134"/><path d="M16 29v11c8 7 24 7 32 0V29l-16 7z" fill="#00513f"/><path d="M56 22v18" stroke="#f2b134" stroke-width="3"/><circle cx="56" cy="43" r="4" fill="#f2b134"/><path d="M8 48q12-4 24 6 12-10 24-6" fill="none" stroke="#0b3d4a" stroke-width="4" stroke-linecap="round"/></svg></div><div class="ttl">MCQ <b>Practice</b></div><div class="star">———— ★ ————</div><em>Subrata Panda</em><div class="spin"></div><strong>Please Wait…</strong><small>Logging you in…</small><div class="pill">📖 │ <em>“Prepare Smart<br>Score High”</em></div><i class="w"></i></div><template id="logosrc"><svg viewBox="0 0 64 64" width="78%" aria-hidden="true"><path d="M32 8 4 20l28 12 28-12z" fill="#f2b134"/><path d="M16 29v11c8 7 24 7 32 0V29l-16 7z" fill="#00513f"/><path d="M56 22v18" stroke="#f2b134" stroke-width="3"/><circle cx="56" cy="43" r="4" fill="#f2b134"/><path d="M8 48q12-4 24 6 12-10 24-6" fill="none" stroke="#0b3d4a" stroke-width="4" stroke-linecap="round"/></svg></template><main id="app"></main>
 <script>
 const app=document.getElementById('app'),KEY='mcq1';
@@ -97,11 +89,11 @@ function screen(tab,inner){
   app.textContent='';scrollTo(0,0);
   if(tab)btn('← Home',home);
   const w=el('div','',app,'hm');if(tab)w.style.marginTop='8px';
-  w.innerHTML=inner+('<nav>'+[['home','Home'],['bar','My Progress'],['doc','About'],['user','Profile']].map((x,n)=>'<button data-t="'+n+'" class="'+(n===tab?'on':'')+'">'+ic(P[x[0]])+x[1]+'</button>').join('')+'</nav>').replace('<button data-t="2"','<button data-t="6" class="ai '+(tab===6?'on':'')+'">🤖<span>AI</span></button><button data-t="2"');
-  w.querySelectorAll('[data-t]').forEach(x=>x.onclick=()=>[home,progress,about,profile,notices,settings,ai][x.dataset.t]());
+  w.innerHTML=inner+'<nav>'+[['home','Home'],['bar','My Progress'],['doc','About'],['user','Profile']].map((x,n)=>'<button data-t="'+n+'" class="'+(n===tab?'on':'')+'">'+ic(P[x[0]])+x[1]+'</button>').join('')+'</nav>';
+  w.querySelectorAll('[data-t]').forEach(x=>x.onclick=()=>[home,progress,about,profile,notices,settings][x.dataset.t]());
   return w;
 }
-const VERSION='3.4',T={};
+const VERSION='3.2',T={};
 `Read first, then take the test|আগে পড়ুন, তারপর পরীক্ষা দিন|पहले पढ़ें, फिर परीक्षा दें
 Prepare Smart|বুদ্ধি করে পড়ুন|समझदारी से पढ़ें
 Score High|ভালো নম্বর পান|अच्छे अंक पाएँ
@@ -164,7 +156,7 @@ function tr(t){const n=['bn','hi'].indexOf(get('mcqlang'));if(n<0)return t;const
   m=k.match(/^(\d+) questions(.*)$/);return m?m[1]+' '+T.questions[n]+m[2]:t}
 function walk(x){if(x.nodeType===3){const v=tr(x.nodeValue);if(v!==x.nodeValue)x.nodeValue=v}else if(x.childNodes)x.childNodes.forEach(walk)}
 if(window.MutationObserver)new MutationObserver(r=>r.forEach(m=>m.type==='characterData'?walk(m.target):m.addedNodes.forEach(walk))).observe(document.body,{childList:true,subtree:true,characterData:true});
-function notices(){put('mcqseen',VERSION);screen(4,'<h2>Notifications</h2><div class="pc"><b>Version 3.4</b><br>Meet the particle AI Agent. Voice needs the new app.</div><div class="pc"><b>Version 3.3</b><br>New: AI study helper, quick access and your activity.</div><div class="pc"><b>Version 3.2</b><br>DME: Power Engineering questions have been added.</div><div class="pc"><b>Version 3.1</b><br>Two new departments added: Civil and DEE. Their subjects are coming soon.</div><div class="pc"><b>Version 3.0 is here</b><br>New design, three languages, settings, help and a progress page with report card download.</div><div class="pc"><b>New department</b><br>Architecture with 7 subjects has been added.</div>')}
+function notices(){put('mcqseen',VERSION);screen(4,'<h2>Notifications</h2><div class="pc"><b>Version 3.2</b><br>DME: Power Engineering questions have been added.</div><div class="pc"><b>Version 3.1</b><br>Two new departments added: Civil and DEE. Their subjects are coming soon.</div><div class="pc"><b>Version 3.0 is here</b><br>New design, three languages, settings, help and a progress page with report card download.</div><div class="pc"><b>New department</b><br>Architecture with 7 subjects has been added.</div>')}
 function settings(){
   const w=screen(5,'<h2>Settings</h2>');
   const c=el('div','',w,'pc');el('b','Language',c);el('br','',c);
@@ -178,106 +170,20 @@ function help(){
   const c=el('div','',w,'pc'),m=el('input','',c,'in');m.readOnly=true;m.value='subratapanda9933388479@gmail.com';
   btn('Copy email',()=>{m.select();document.execCommand('copy');alert2('Email copied.')},c);
 }
-const APK=8,APKURL='https://subratadigitalsahayak-cyber.github.io/MCQ/MCQ-Practice.apk';
-const oldApp=()=>!!window.Android&&!(window.Voice&&Voice.version&&Voice.version()>=APK);
-function getApk(){if(window.Voice&&Voice.update)Voice.update(APKURL);else{alert2('Open this link in Chrome: '+APKURL)}}
 function home(){
   const card=(n,icon,title,sub,c)=>'<div class="dc" data-d="'+n+'" style="border-left-color:'+c+'"><span class="ib">'+ic(P[icon])+'</span><span class="tx"><b>'+title+'</b>'+sub+'</span><span class="op">Open →</span></div>';
   const w=screen(0,'<header><div class="lg">'+document.getElementById('logosrc').innerHTML+'</div><div class="ht"><div class="ttl">MCQ <b>Practice</b></div><em>Read first, then take the test</em></div><button data-t="4" class="'+(get('mcqseen')===VERSION?'':'new')+'">'+ic(P.bell)+'</button><button data-t="5">'+ic(P.gear)+'</button></header>'
   +'<div class="ban"><span>📖</span><em><span class="s1">Prepare Smart</span><br><big class="s2">Score High</big></em><span class="bk">🎓<br>📚</span></div><div class="dots"><i class="on"></i><i></i><i></i></div>'
   +'<div class="sh"><h3>Select Your Department</h3><button data-n="1">All Departments →</button></div>'
   +card(0,'lap','DCST','Department of Computer Science &amp; Technology','#00513f')+card(1,'col','Architecture','Department of Architecture','#f5b82e')+card(2,'gear','DME','Department of Mechanical Engineering','#0f8a72')+card(3,'bld','Civil','Department of Civil Engineering &amp; Technology','#b7791f')+card(4,'bolt','DEE','Department of Electrical Engineering &amp; Technology','#00513f')
-  +'<div class="sh"><h3>Quick Access</h3></div><div class="qa">'+[['clip','Continue Practice'],['doc','Previous Year Questions'],['col','Subject-wise MCQ'],['cup','Mock Test']].map((x,n)=>'<button data-q="'+n+'">'+ic(P[x[0]])+x[1]+'</button>').join('')+'</div>'
-  +'<div class="sh"><h3>Your Activity</h3></div><div class="qa act">'+activity()+'</div>'
+  +'<div class="ft">'+[['bar','Practice<br>MCQs'],['clip','Track<br>Performance'],['cup','Achieve<br>Better Score'],['bolt','Smart<br>Learning']].map(x=>'<div>'+ic(P[x[0]])+x[1]+'</div>').join('')+'</div>'
   +'<div class="by2">✦ Created by ✦<div class="name">Subrata Panda</div>Department of Computer Science &amp; Technology</div>');
-  if(oldApp()){const c=el('div','',null||w,'pc');w.insertBefore(c,w.children[1]);el('b','New app update available',c);el('br','',c);btn('⬇ Update app',getApk,c);el('small',APKURL,c)}
-  w.querySelectorAll('[data-q]').forEach(x=>x.onclick=()=>{
-    const l=get('mcqlast'),i=+l,has=l!==''&&S[i]&&S[i].q.length,q=+x.dataset.q;
-    if(has&&q<2)return study(i);
-    if(q===3){if(has&&S[i].unlock)return exam(i);return alert2('Score 90% in a quiz to unlock the mock test.')}
-    DEP=has?(S[i].d!==undefined?S[i].d:(i>4?1:0)):0;panel()});
   w.querySelectorAll('[data-d]').forEach(x=>x.onclick=()=>{DEP=+x.dataset.d;panel()});
   w.querySelectorAll('[data-n]').forEach(x=>x.onclick=()=>{const c=w.querySelector('.dc');c&&c.scrollIntoView({behavior:'smooth'})});
   const Q=[['Prepare Smart','Score High'],['Read every day','Stay Ahead'],['Test yourself','Gain Confidence']],a=w.querySelector('.s1'),b=w.querySelector('.s2'),d=w.querySelectorAll('.dots i');let k=0;
   const t=setInterval(()=>{if(!a||!a.isConnected)return clearInterval(t);k=(k+1)%3;a.textContent=Q[k][0];b.textContent=Q[k][1];d.forEach((x,n)=>x.className=n===k?'on':'')},3500);
 }
 function alert2(t){const d=el('div',t,document.body,'toast');setTimeout(()=>d.remove(),2000)}
-function activity(){
-  const h=[].concat(...S.map(s=>(s&&s.hist)||[])),done=h.filter(r=>!r.late),avg=done.length?Math.round(done.reduce((t,r)=>t+r.m/r.n,0)*100/done.length):0;
-  return [['clip',h.length,'Total Tests'],['cup',h.reduce((t,r)=>t+r.n,0),'Exam Questions'],['bar',avg+'%','Average Score']].map(x=>'<div>'+ic(P[x[0]])+'<b>'+x[1]+'</b>'+x[2]+'</div>').join('');
-}
-function ai(){
-  app.textContent='';scrollTo(0,0);btn('← Home',()=>{window.Voice&&Voice.stop();home()});
-  const box=el('div','',app,'agent'),cv=el('canvas','',box),say=el('div','',box,'say'),hint=el('div','Tap me to speak · tap here to type',box,'hint'),chat=el('div','',box,'chat');
-  chat.style.display='none';
-  const W=360,H=620;cv.width=W;cv.height=H;const g=cv.getContext('2d');
-  let fem=get('mcqfem')==='1',P=[],t0=0,talk=0,wave=0,out=0;
-  function shape(){
-    const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');x.fillStyle=x.strokeStyle='#f00';x.lineCap=x.lineJoin='round';
-    const line=(w,pts)=>{x.lineWidth=w;x.beginPath();pts.forEach((p,i)=>i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]));x.stroke()};
-    const oval=(a,b,rx,ry)=>{x.beginPath();x.ellipse(a,b,rx,ry,0,0,7);x.fill()};
-    if(fem){oval(180,88,46,58);x.fillRect(136,90,88,62)}
-    oval(180,92,32,42);oval(180,58,35,18);line(22,[[180,125],[180,152]]);
-    x.beginPath();(fem?[[138,154],[222,154],[204,250],[228,330],[132,330],[156,250]]:[[122,154],[238,154],[213,255],[215,315],[145,315],[147,255]]).forEach(p=>x.lineTo(p[0],p[1]));x.fill();
-    line(fem?19:25,[[fem?143:130,166],[110,250],[98,335]]);line(fem?19:25,[[fem?217:230,166],[250,250],[262,335]]);
-    line(fem?28:36,[[160,318],[157,445],[155,570]]);line(fem?28:36,[[200,318],[203,445],[205,570]]);oval(148,582,24,11);oval(212,582,24,11);
-    const d=x.getImageData(0,0,W,H).data,r=[];
-    for(let y=0;y<H;y+=4)for(let a=0;a<W;a+=4)if(d[(y*W+a)*4+3]>128){
-      if([[167,88,7,4],[193,88,7,4],[180,115,12,4]].some(f=>Math.abs(a-f[0])<f[2]&&Math.abs(y-f[1])<f[3]))continue;
-      r.push({x:a+Math.random()*2,y:y+Math.random()*2,arm:a>225&&y>160&&y<350,w:Math.random()<.25})}
-    return r;
-  }
-  function form(){
-    P=shape().map(p=>Object.assign(p,{sx:Math.random()*W,sy:H+Math.random()*200,d:(1-p.y/H)*2600+Math.random()*500}));t0=performance.now();out=0;
-  }
-  function draw(now){
-    if(!cv.isConnected)return;g.clearRect(0,0,W,H);const t=now-t0,br=Math.sin(now/700)*2;
-    for(const p of P){
-      let k=Math.min(1,Math.max(0,(t-p.d)/1400));k=k*k*(3-2*k);let tx=p.x,ty=p.y+(p.y<320?br:0);
-      if(p.arm&&wave>now){const a=-Math.abs(Math.sin((wave-now)/250))*.9-.5,dx=tx-225,dy=ty-165;tx=225+dx*Math.cos(a)-dy*Math.sin(a);ty=165+dx*Math.sin(a)+dy*Math.cos(a)}
-      let X=p.sx+(tx-p.sx)*k,Y=p.sy+(ty-p.sy)*k;
-      if(out){const e=(now-out)/900;X+=(p.x-180)*e*3;Y+=(p.y-300)*e*2}
-      g.fillStyle=p.w?'#fff8e1':'#f5b82e';g.fillRect(X+Math.sin(now/300+p.y)*.7,Y,2.2,2.2);
-    }
-    if(t>4200&&!out){g.fillStyle='#fff';const blink=now%3800<150?1:4;
-      g.fillRect(163,88+br,9,blink);g.fillRect(189,88+br,9,blink);
-      const m=talk>now?3+Math.abs(Math.sin(now/90))*7:2;g.fillStyle='#ffd27a';g.fillRect(170,114+br,20,m)}
-    requestAnimationFrame(draw);
-  }
-  function speak(t){say.textContent=t;talk=performance.now()+t.length*75;
-    if(window.Voice)Voice.speak(t,fem);
-    else if(window.speechSynthesis){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=/[\u0980-\u09ff]/.test(t)?'bn-IN':'en-IN';u.pitch=fem?1.3:.8;speechSynthesis.speak(u)}}
-  function add(t,me){const d=el('div',t,chat.firstChild,me?'me':'bot');d.scrollIntoView({block:'nearest'})}
-  function open(){
-    if(chat.style.display!=='none')return;chat.style.display='';say.textContent='';
-    if(chat.firstChild)return;el('div','',chat,'log');const i=el('input','',chat,'in');i.placeholder='Type here…';
-    const go=()=>{const v=i.value.trim();if(v){i.value='';handle(v)}};i.onkeydown=e=>{if(e.key==='Enter')go()};
-    btn('Send',go,chat);btn('🎤',listen,chat);btn('✕ Close',()=>chat.style.display='none',chat);
-  }
-  function listen(){if(window.Voice)Voice.listen('bn-IN');else{open();speak('Voice input needs the new app. Please type.')}}
-  function reply(t){speak(t);if(chat.style.display!=='none')add(t)}
-  function handle(v){
-    const k=v.toLowerCase(),has=(...a)=>a.some(w=>k.includes(w));
-    if(chat.style.display!=='none')add(v,1);
-    if(has('chat','চ্যাট')){open();return reply('অবশ্যই! চলুন, আমরা কথা বলি।')}
-    if(has('close','বন্ধ')){chat.style.display='none';return speak('ঠিক আছে।')}
-    if(has('female','মেয়ে','ফিমেল')||/\bmale\b|ছেলে|মেল অ্যাসিস/.test(k)){const f=has('female','মেয়ে','ফিমেল');if(f===fem)return reply('আমি এই রূপেই আছি।');fem=f;put('mcqfem',f?'1':'0');out=performance.now();setTimeout(form,900);return setTimeout(()=>reply('ঠিক আছে, আমি এখন আপনার সঙ্গে আছি।'),5000)}
-    if(has('upload','আপলোড','pdf','ছবি','photo','video'))return reply('দুঃখিত, ছবি, PDF বা ভিডিও বোঝার জন্য AI সার্ভার লাগে। সেটি এখনও যুক্ত করা হয়নি।');
-    if(has('who made','who created','তৈরি করে','বানিয়েছে'))return reply('আমাকে তৈরি করেছেন Subrata Panda। আমি MCQ Practice অ্যাপের AI Agent।');
-    if(has('your name','নাম কী','নাম কি'))return reply('আমার নাম MCQ Practice AI Agent।');
-    if(has('how are you','কেমন আছ'))return reply('আমি ভালো আছি! আপনার পড়াশোনা কেমন চলছে?');
-    if(has('what can you','কী করতে পার','কি করতে পার'))return reply('আমি অ্যাপের প্রশ্ন খুঁজে সঠিক উত্তর দেখাতে পারি, আর আপনাকে উৎসাহ দিতে পারি।');
-    if(has('joke','জোক','মজা'))return reply('শিক্ষক বললেন, পরীক্ষায় চুপ থাকবে। ছাত্র উত্তরপত্রও চুপ রেখে এল!');
-    if(has('মন ভালো নেই','sad','উৎসাহ','motivat'))return reply('মন খারাপ হতেই পারে। একটু বিশ্রাম নিন, চাইলে কাছের কারও সঙ্গে কথা বলুন। আমি পাশে আছি।');
-    const words=k.split(/[^a-z0-9]+/).filter(w=>w.length>2&&!['the','what','which','explain','about','is'].includes(w));
-    let best=null,top=0;for(const s of S)for(const q of s.q){const h=q.q.toLowerCase(),n=words.filter(w=>h.includes(w)).length;if(n>top&&q.a>=0){top=n;best=q}}
-    if(best&&top>=Math.min(2,words.length))return reply(best.q+' — Answer: '+best.o[best.a]);
-    reply('এটার নিশ্চিত উত্তর আমার কাছে নেই। আমি শুধু অ্যাপের প্রশ্নগুলো জানি।');
-  }
-  window.onHeard=handle;cv.onclick=listen;hint.onclick=open;
-  form();requestAnimationFrame(draw);
-  setTimeout(()=>{if(cv.isConnected){wave=performance.now()+2500;speak('Hello! আমি MCQ Practice AI Agent। আমাকে তৈরি করেছেন Subrata Panda। বলুন, আপনাকে কীভাবে সাহায্য করতে পারি?')}},4600);
-}
 function progress(){
   const w=screen(1,'<h2>My Progress</h2>');let n=0;
   S.forEach((s,i)=>(s.hist||[]).slice().reverse().forEach(r=>{n++;const c=el('div','',w,'pc rec'),t=el('div','',c);el('b',s.n,t);
@@ -301,7 +207,7 @@ function panel(){
     if(!s.q.length){el('small','Coming soon',c);return}btn('📖 Read',()=>study(i),c);c.onclick=e=>{if(!e.target.closest('button'))study(i)};
   });
 }
-function study(i){put('mcqlast',String(i));
+function study(i){
   const s=S[i];app.textContent='';scrollTo(0,0);
   btn('← Subjects',panel);el('h2',s.n);el('small','Answers were solved by AI and may differ from the marks on the paper. Check your book if in doubt.');
   s.q.forEach((q,n)=>{const c=el('div','',app,'card');el('b',(n+1)+'. '+q.q,c);
@@ -434,7 +340,6 @@ async function check(){
     if(ok&&get('mcqout')!=='1')g.remove();else if(ok){document.body.appendChild(g);m.textContent='You are logged out. Tap Check again to log in.'}else{document.body.appendChild(g);m.textContent='Not allowed yet.'}
   }catch(e){m.textContent='Connect to the internet and try again.'}
 }
-if(window.Android&&Android.setSecure)fetch(LIST.replace('allowed','screenshot')+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():r.status===404?'off':null).then(t=>{if(t!==null)Android.setSecure(t.trim()!=='on')}).catch(()=>{});
 b[1].onclick=()=>{put('mcqout','0');check()};check();
 })();
 </script>
