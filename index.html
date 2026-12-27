@@ -64,6 +64,9 @@ button:active{transform:scale(.96)}
 .spin{width:54px;height:54px;border-radius:50%;border:6px solid #ffffff30;border-top-color:#f5b82e;border-right-color:#f5b82e;animation:sp 1s linear infinite;margin:14px}@keyframes sp{to{transform:rotate(360deg)}}
 .pill{margin-top:18px;border:2px solid #f5b82e;border-radius:99px;padding:12px 24px;display:flex;gap:10px;align-items:center;text-align:center;font-size:17px}
 .w{position:absolute;left:-20%;width:140%;height:70px;bottom:-34px;border-radius:50%;border-top:12px solid #f5b82e;background:#fbf0d6;transform:rotate(-5deg)}.w.t{top:-44px;bottom:auto;left:-60%;width:100%;transform:rotate(-30deg);background:none}
+.hm header button.new{position:relative}.hm header button.new:after{content:'';position:absolute;top:4px;right:4px;width:10px;height:10px;border-radius:50%;background:#ff4d4f}
+.dots{text-align:center}.dots i{display:inline-block;width:9px;height:9px;border-radius:50%;background:#ccc;margin:0 5px}.dots i.on{background:#00473a}
+.rec{display:flex;justify-content:space-between;align-items:center;gap:8px}.hm .rec button{padding:8px 12px;font-size:18px}
 </style></head><body><div id="splash"><i class="w t"></i><div class="logo"><svg viewBox="0 0 64 64" width="78%" aria-hidden="true"><path d="M32 8 4 20l28 12 28-12z" fill="#f2b134"/><path d="M16 29v11c8 7 24 7 32 0V29l-16 7z" fill="#00513f"/><path d="M56 22v18" stroke="#f2b134" stroke-width="3"/><circle cx="56" cy="43" r="4" fill="#f2b134"/><path d="M8 48q12-4 24 6 12-10 24-6" fill="none" stroke="#0b3d4a" stroke-width="4" stroke-linecap="round"/></svg></div><div class="ttl">MCQ <b>Practice</b></div><div class="star">———— ★ ————</div><em>Subrata Panda</em><div class="spin"></div><strong>Please Wait…</strong><small>Logging you in…</small><div class="pill">📖 │ <em>“Prepare Smart<br>Score High”</em></div><i class="w"></i></div><template id="logosrc"><svg viewBox="0 0 64 64" width="78%" aria-hidden="true"><path d="M32 8 4 20l28 12 28-12z" fill="#f2b134"/><path d="M16 29v11c8 7 24 7 32 0V29l-16 7z" fill="#00513f"/><path d="M56 22v18" stroke="#f2b134" stroke-width="3"/><circle cx="56" cy="43" r="4" fill="#f2b134"/><path d="M8 48q12-4 24 6 12-10 24-6" fill="none" stroke="#0b3d4a" stroke-width="4" stroke-linecap="round"/></svg></template><main id="app"></main>
 <script>
 const app=document.getElementById('app'),KEY='mcq1';
@@ -83,33 +86,113 @@ const P={lap:'<path d="M5 5h14v11H5zM2 19h20M10 8l-2 2.5 2 2.5M14 8l2 2.5-2 2.5"
 function screen(tab,inner){
   app.textContent='';scrollTo(0,0);
   if(tab)btn('← Home',home);
-  const w=el('div','',app,'hm');
+  const w=el('div','',app,'hm');if(tab)w.style.marginTop='8px';
   w.innerHTML=inner+'<nav>'+[['home','Home'],['bar','My Progress'],['doc','About'],['user','Profile']].map((x,n)=>'<button data-t="'+n+'" class="'+(n===tab?'on':'')+'">'+ic(P[x[0]])+x[1]+'</button>').join('')+'</nav>';
-  w.querySelectorAll('[data-t]').forEach(x=>x.onclick=()=>[home,progress,about,profile][x.dataset.t]());
+  w.querySelectorAll('[data-t]').forEach(x=>x.onclick=()=>[home,progress,about,profile,notices,settings][x.dataset.t]());
   return w;
+}
+const VERSION='3.0',T={};
+`Read first, then take the test|আগে পড়ুন, তারপর পরীক্ষা দিন|पहले पढ़ें, फिर परीक्षा दें
+Prepare Smart|বুদ্ধি করে পড়ুন|समझदारी से पढ़ें
+Score High|ভালো নম্বর পান|अच्छे अंक पाएँ
+Read every day|প্রতিদিন পড়ুন|रोज़ पढ़ें
+Stay Ahead|এগিয়ে থাকুন|आगे रहें
+Test yourself|নিজেকে যাচাই করুন|खुद को परखें
+Gain Confidence|আত্মবিশ্বাস বাড়ান|आत्मविश्वास बढ़ाएँ
+Select Your Department|আপনার বিভাগ বেছে নিন|अपना विभाग चुनें
+All Departments →|সব বিভাগ →|सभी विभाग →
+Open →|খুলুন →|खोलें →
+Home|হোম|होम
+← Home|← হোম|← होम
+My Progress|আমার অগ্রগতি|मेरी प्रगति
+About|অ্যাপ সম্পর্কে|ऐप के बारे में
+Profile|প্রোফাইল|प्रोफ़ाइल
+Settings|সেটিংস|सेटिंग्स
+Notifications|নোটিফিকেশন|सूचनाएँ
+Language|ভাষা|भाषा
+Help|সাহায্য|सहायता
+Logout|লগআউট|लॉगआउट
+Tap again to logout|লগআউট করতে আবার চাপুন|लॉगआउट के लिए फिर दबाएँ
+Copy email|ইমেল কপি করুন|ईमेल कॉपी करें
+Email copied.|ইমেল কপি হয়েছে।|ईमेल कॉपी हो गया।
+📖 Read|📖 পড়ুন|📖 पढ़ें
+▶ Start Quiz|▶ কুইজ শুরু|▶ क्विज़ शुरू करें
+🎓 Start Exam|🎓 পরীক্ষা শুরু|🎓 परीक्षा शुरू करें
+← Back|← ফিরে যান|← वापस
+← Subjects|← বিষয়সমূহ|← विषय
+← Departments|← বিভাগসমূহ|← विभाग
+Subjects|বিষয়সমূহ|विषय
+Next question →|পরের প্রশ্ন →|अगला प्रश्न →
+See report|রিপোর্ট দেখুন|रिपोर्ट देखें
+Try again|আবার দিন|फिर कोशिश करें
+Previous|আগের|पिछला
+Next|পরের|अगला
+✔ Submit exam|✔ পরীক্ষা জমা দিন|✔ परीक्षा जमा करें
+← Quit exam|← পরীক্ষা ছাড়ুন|← परीक्षा छोड़ें
+🎓 Report Card|🎓 রিপোর্ট কার্ড|🎓 रिपोर्ट कार्ड
+Show report card|রিপোর্ট কার্ড দেখুন|रिपोर्ट कार्ड देखें
+⬇ Save as PDF|⬇ PDF সেভ করুন|⬇ PDF सेव करें
+Take exam again|আবার পরীক্ষা দিন|परीक्षा फिर दें
+Permission needed|অনুমতি প্রয়োজন|अनुमति चाहिए
+Check again|আবার যাচাই করুন|फिर जाँचें
+Copy ID|ID কপি করুন|ID कॉपी करें
+Correct|সঠিক|सही
+Wrong|ভুল|गलत
+Started|শুরু|शुरू
+Finished|শেষ|समाप्त
+Ends at|শেষ হবে|समाप्ति समय
+Name|নাম|नाम
+Subject|বিষয়|विषय
+Score|স্কোর|स्कोर
+questions|টি প্রশ্ন|प्रश्न
+Please wait…|অপেক্ষা করুন…|कृपया प्रतीक्षा करें…
+Exams taken|পরীক্ষা দিয়েছেন|दी गई परीक्षाएँ
+No exam taken yet.|এখনো কোনো পরীক্ষা দেননি।|अभी कोई परीक्षा नहीं दी।`.split('\n').forEach(l=>{const f=l.split('|');T[f[0]]=[f[1],f[2]]});
+const get=k=>{try{return localStorage.getItem(k)||''}catch(e){return ''}},put=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+function tr(t){const n=['bn','hi'].indexOf(get('mcqlang'));if(n<0)return t;const k=t.trim();if(T[k])return T[k][n];
+  let m=k.match(/^(✅ |❌ )?([A-Za-z ]+?): (.*)$/);if(m&&T[m[2]])return (m[1]||'')+T[m[2]][n]+': '+m[3];
+  m=k.match(/^(\d+) questions(.*)$/);return m?m[1]+' '+T.questions[n]+m[2]:t}
+function walk(x){if(x.nodeType===3){const v=tr(x.nodeValue);if(v!==x.nodeValue)x.nodeValue=v}else if(x.childNodes)x.childNodes.forEach(walk)}
+if(window.MutationObserver)new MutationObserver(r=>r.forEach(m=>m.type==='characterData'?walk(m.target):m.addedNodes.forEach(walk))).observe(document.body,{childList:true,subtree:true,characterData:true});
+function notices(){put('mcqseen',VERSION);screen(4,'<h2>Notifications</h2><div class="pc"><b>Version 3.0 is here</b><br>New design, three languages, settings, help and a progress page with report card download.</div><div class="pc"><b>New department</b><br>Architecture with 7 subjects has been added.</div>')}
+function settings(){
+  const w=screen(5,'<h2>Settings</h2>');
+  const c=el('div','',w,'pc');el('b','Language',c);el('br','',c);
+  [['en','English'],['bn','বাংলা'],['hi','हिन्दी']].forEach(x=>btn((get('mcqlang')||'en')===x[0]?'✓ '+x[1]:x[1],()=>{put('mcqlang',x[0]);settings()},c));
+  const h=el('div','',w,'pc');btn('Help',help,h);
+  const o=el('div','',w,'pc'),b=btn('Logout',()=>{if(b.dataset.a)window.mcqLogout&&window.mcqLogout();else{b.dataset.a=1;b.textContent='Tap again to logout'}},o);
+  el('div','Version '+VERSION,w,'by2');
+}
+function help(){
+  const w=screen(5,'<h2>Help</h2><div class="pc">Facing a problem, found a wrong answer, or need access to the app? Please contact me. I will be happy to help you.<br><br><b>Subrata Panda</b><br>subratapanda9933388479@gmail.com</div>');
+  const c=el('div','',w,'pc'),m=el('input','',c,'in');m.readOnly=true;m.value='subratapanda9933388479@gmail.com';
+  btn('Copy email',()=>{m.select();document.execCommand('copy');alert2('Email copied.')},c);
 }
 function home(){
   const card=(n,icon,title,sub,c)=>'<div class="dc" data-d="'+n+'" style="border-left-color:'+c+'"><span class="ib">'+ic(P[icon])+'</span><span class="tx"><b>'+title+'</b>'+sub+'</span><span class="op">Open →</span></div>';
-  const w=screen(0,'<header><div class="lg">'+document.getElementById('logosrc').innerHTML+'</div><div class="ht"><div class="ttl">MCQ <b>Practice</b></div><em>Read first, then take the test</em></div><button data-n="0">'+ic(P.bell)+'</button><button data-t="3">'+ic(P.gear)+'</button></header>'
-  +'<div class="ban"><span>📖</span><em>Prepare Smart<br><big>Score High</big></em><span class="bk">🎓<br>📚</span></div>'
+  const w=screen(0,'<header><div class="lg">'+document.getElementById('logosrc').innerHTML+'</div><div class="ht"><div class="ttl">MCQ <b>Practice</b></div><em>Read first, then take the test</em></div><button data-t="4" class="'+(get('mcqseen')===VERSION?'':'new')+'">'+ic(P.bell)+'</button><button data-t="5">'+ic(P.gear)+'</button></header>'
+  +'<div class="ban"><span>📖</span><em><span class="s1">Prepare Smart</span><br><big class="s2">Score High</big></em><span class="bk">🎓<br>📚</span></div><div class="dots"><i class="on"></i><i></i><i></i></div>'
   +'<div class="sh"><h3>Select Your Department</h3><button data-n="1">All Departments →</button></div>'
   +card(0,'lap','DCST','Department of Computer Science &amp; Technology','#00513f')+card(1,'col','Architecture','Department of Architecture','#f5b82e')+card(2,'gear','DME','Department of Mechanical Engineering','#0f8a72')
   +'<div class="ft">'+[['bar','Practice<br>MCQs'],['clip','Track<br>Performance'],['cup','Achieve<br>Better Score'],['bolt','Smart<br>Learning']].map(x=>'<div>'+ic(P[x[0]])+x[1]+'</div>').join('')+'</div>'
   +'<div class="by2">✦ Created by ✦<div class="name">Subrata Panda</div>Department of Computer Science &amp; Technology</div>');
   w.querySelectorAll('[data-d]').forEach(x=>x.onclick=()=>{DEP=+x.dataset.d;panel()});
-  w.querySelectorAll('[data-n]').forEach(x=>x.onclick=()=>alert2(x.dataset.n==='0'?'No new notices.':'All 3 departments are shown here.'));
+  w.querySelectorAll('[data-n]').forEach(x=>x.onclick=()=>{const c=w.querySelector('.dc');c&&c.scrollIntoView({behavior:'smooth'})});
+  const Q=[['Prepare Smart','Score High'],['Read every day','Stay Ahead'],['Test yourself','Gain Confidence']],a=w.querySelector('.s1'),b=w.querySelector('.s2'),d=w.querySelectorAll('.dots i');let k=0;
+  const t=setInterval(()=>{if(!a||!a.isConnected)return clearInterval(t);k=(k+1)%3;a.textContent=Q[k][0];b.textContent=Q[k][1];d.forEach((x,n)=>x.className=n===k?'on':'')},3500);
 }
 function alert2(t){const d=el('div',t,document.body,'toast');setTimeout(()=>d.remove(),2000)}
 function progress(){
   const w=screen(1,'<h2>My Progress</h2>');let n=0;
-  S.forEach(s=>{if(!s.last&&!s.hist)return;n++;const c=el('div','',w,'pc');el('b',s.n,c);el('div','Last quiz: '+(s.last||'—')+' · Exams taken: '+(s.hist||[]).length,c)});
-  if(!n)el('div','Take a quiz to see your progress here.',w,'pc');
+  S.forEach((s,i)=>(s.hist||[]).slice().reverse().forEach(r=>{n++;const c=el('div','',w,'pc rec'),t=el('div','',c);el('b',s.n,t);
+    el('div',r.late?'Time was up':r.m+' / '+r.n+(r.name?' · '+r.name:''),t);el('small',when(r.start),t);
+    btn('⬇',()=>{if(!r.name)ask(s,r,i);else if(window.Android)savePdf(s,r);else alert2('PDF saving works in the installed app.')},c)}));
+  if(!n)el('div','No exam taken yet.',w,'pc');
 }
-function about(){screen(2,'<h2>About</h2><div class="pc">Previous year MCQ practice with quizzes, 20-mark timed exams and report cards. Answers were solved by AI, so check your book if in doubt.</div>')}
+function about(){screen(2,'<h2>About</h2><div class="pc"><b>What is MCQ Practice?</b><br>A study app made from previous year question papers of polytechnic departments.</div><div class="pc"><b>What can you do?</b><br>• Read every question with its answer<br>• Practise with a shuffled quiz<br>• Score 90% to unlock a 20-mark, 15-minute exam<br>• Get a report card and save it as PDF<br>• Track your exam records<br>• Use the app in English, Bengali or Hindi</div><div class="pc">Answers were solved by AI. Please check your textbook if in doubt. Questions are shown in English, as in the papers.<br><br>Version '+VERSION+'</div>')}
 function profile(){
-  const w=screen(3,'<h2>Profile</h2><div class="pc"><b>Subrata Panda</b><br>Department of Computer Science &amp; Technology<br>3rd Year · 5th Semester<br>Raja Ranjit Kishore Government Polytechnic College 🎓</div>');
-  let id='';try{id=localStorage.getItem('mcqid')||''}catch(e){}
-  if(id)el('div','This phone’s ID: '+id,w,'pc');
+  const w=screen(3,'<h2>Profile</h2>'),c=el('div','',w,'pc');
+  el('b',get('mcqname')||'Name not added yet',c);el('div','User ID: '+get('mcqid'),c);
 }
 function panel(){
   app.textContent='';scrollTo(0,0);
@@ -241,19 +324,21 @@ g.style.cssText='position:fixed;inset:0;z-index:15;display:flex;flex-direction:c
 g.innerHTML='<h2>🔒 Permission needed</h2><div>Send this ID to Subrata Panda</div><input readonly style="font:700 22px monospace;text-align:center;width:100%;max-width:320px;padding:12px;border-radius:10px;border:0"><button>Copy ID</button><button>Check again</button><div></div>';
 const q=g.querySelector('input'),b=g.querySelectorAll('button'),m=g.lastChild;q.value=id;
 b[0].onclick=()=>{q.select();document.execCommand('copy');m.textContent='ID copied.'};
-let open=get('mcqok')==='1';
+let open=get('mcqok')==='1'&&get('mcqout')!=='1';
+window.mcqLogout=()=>{put('mcqout','1');document.body.appendChild(g);m.textContent='You are logged out. Tap Check again to log in.'};
 if(!open)document.body.appendChild(g);
 async function check(){
   m.textContent='Checking…';
   try{
     const res=await fetch(LIST+'?t='+Date.now(),{cache:'no-store'});
     if(!res.ok&&res.status!==404)throw 0;
-    const ok=res.ok&&(await res.text()).split('\n').some(l=>l.split('#')[0].trim()===id);
+    const line=res.ok&&(await res.text()).split('\n').find(l=>l.split('#')[0].trim()===id),ok=!!line;
+    if(ok)put('mcqname',line.split('#').slice(1).join('#').trim());
     put('mcqok',ok?'1':'0');
-    if(ok)g.remove();else{document.body.appendChild(g);m.textContent='Not allowed yet.'}
+    if(ok&&get('mcqout')!=='1')g.remove();else if(ok){document.body.appendChild(g);m.textContent='You are logged out. Tap Check again to log in.'}else{document.body.appendChild(g);m.textContent='Not allowed yet.'}
   }catch(e){m.textContent='Connect to the internet and try again.'}
 }
-b[1].onclick=check;check();
+b[1].onclick=()=>{put('mcqout','0');check()};check();
 })();
 </script>
 </body></html>
