@@ -1,0 +1,41 @@
+name: Board notices
+on:
+  schedule:
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch notices
+        run: |
+          cat > n.py <<'PY'
+          import re, json, html, urllib.request, urllib.parse, datetime
+          URL = 'https://sctvesd.wb.gov.in/notices_and_circulars'
+          req = urllib.request.Request(URL, headers={'User-Agent': 'Mozilla/5.0'})
+          page = urllib.request.urlopen(req, timeout=60).read().decode('utf-8', 'replace')
+          out = []
+          for row in re.findall(r'<tr[^>]*>(.*?)</tr>', page, re.S | re.I):
+              cells = [' '.join(html.unescape(re.sub(r'<[^>]+>', ' ', c)).split()) for c in re.findall(r'<td[^>]*>(.*?)</td>', row, re.S | re.I)]
+              if 'Polytechnic' not in cells:
+                  continue
+              date = next((c for c in cells if re.fullmatch(r'\d\d/\d\d/\d{4}', c)), '')
+              title = max((c for c in cells if c not in ('Polytechnic', 'Notice and Circular')), key=len, default='Notice')
+              link = re.search(r'href=["\']([^"\'#]+)["\']', row)
+              out.append({'d': date, 't': title, 'u': urllib.parse.urljoin(URL, html.unescape(link.group(1))) if link else URL})
+          if not out:
+              raise SystemExit('No notices found; keeping the old list')
+          out.sort(key=lambda x: x['d'].split('/')[::-1], reverse=True)
+          json.dump({'checked': datetime.date.today().strftime('%d/%m/%Y'), 'list': out[:30]}, open('notices.json', 'w'), ensure_ascii=False)
+          PY
+          python3 n.py
+          rm n.py
+      - name: Save
+        run: |
+          git config user.name notice-bot
+          git config user.email bot@users.noreply.github.com
+          git add notices.json
+          git diff --cached --quiet || (git commit -m "Update board notices" && git push)
