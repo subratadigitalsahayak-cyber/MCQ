@@ -127,7 +127,7 @@ function screen(tab,inner){
   w.querySelectorAll('[data-t]').forEach(x=>x.onclick=()=>[home,progress,about,profile,notices,settings][x.dataset.t]());
   return w;
 }
-const VERSION='4.0',T={};
+const VERSION='4.2',T={};
 `Read first, then take the test|আগে পড়ুন, তারপর পরীক্ষা দিন|पहले पढ़ें, फिर परीक्षा दें
 Prepare Smart|বুদ্ধি করে পড়ুন|समझदारी से पढ़ें
 Score High|ভালো নম্বর পান|अच्छे अंक पाएँ
@@ -190,7 +190,7 @@ function tr(t){const n=['bn','hi'].indexOf(get('mcqlang'));if(n<0)return t;const
   m=k.match(/^(\d+) questions(.*)$/);return m?m[1]+' '+T.questions[n]+m[2]:t}
 function walk(x){if(x.nodeType===3){const v=tr(x.nodeValue);if(v!==x.nodeValue)x.nodeValue=v}else if(x.childNodes)x.childNodes.forEach(walk)}
 if(window.MutationObserver)new MutationObserver(r=>r.forEach(m=>m.type==='characterData'?walk(m.target):m.addedNodes.forEach(walk))).observe(document.body,{childList:true,subtree:true,characterData:true});
-function notices(){put('mcqseen',VERSION);screen(4,'<h2>Notifications</h2><div class="pc"><b>Version 4.0</b><br>New Board page with Latest Board Notice.</div><div class="pc"><b>Exam form fill-up</b><br>Without late fee till 29/12/2026. With ₹200 late fee on 30 and 31/12/2026.</div><div class="pc"><b>Exam form fill-up</b><br>Started: 24/12/2026. Last date: 29/12/2026.</div><div class="pc"><b>Version 3.8</b><br>Form fill-up guide in English, Bengali and Hindi, with fee details.</div><div class="pc"><b>Version 3.7</b><br>Exam form fill-up guide added.</div><div class="pc"><b>Version 3.6</b><br>Board links added next to the bell.</div><div class="pc"><b>Version 3.5.2</b><br>Quiz now moves to the next question by itself. Long press no longer selects text.</div><div class="pc"><b>Version 3.5.1</b><br>Clearer, more natural voice.</div><div class="pc"><b>Version 3.4.2</b><br>The app now speaks what to do on each page.</div><div class="pc"><b>Version 3.5</b><br>Voice guide added. Tap 🔊 to hear a question and its options. Needs the latest app.</div><div class="pc"><b>Version 3.4.1</b><br>Quiz and exam now play Right / Wrong sounds. In the exam, the first answer is final.</div><div class="pc"><b>Version 3.3</b><br>New look for subjects, reading, quiz and exam pages.</div><div class="pc"><b>Version 3.2</b><br>DME: Power Engineering questions have been added.</div><div class="pc"><b>Version 3.1</b><br>Two new departments added: Civil and DEE. Their subjects are coming soon.</div><div class="pc"><b>Version 3.0 is here</b><br>New design, three languages, settings, help and a progress page with report card download.</div><div class="pc"><b>New department</b><br>Architecture with 7 subjects has been added.</div>')}
+function notices(){put('mcqseen',VERSION);screen(4,'<h2>Notifications</h2><div class="pc"><b>Version 4.2</b><br>Repeated questions removed.</div><div class="pc"><b>Version 4.1</b><br>Each 90% quiz score now unlocks one exam. Exam records are in My Progress.</div><div class="pc"><b>Version 4.0</b><br>New Board page with Latest Board Notice.</div><div class="pc"><b>Exam form fill-up</b><br>Without late fee till 29/12/2026. With ₹200 late fee on 30 and 31/12/2026.</div><div class="pc"><b>Exam form fill-up</b><br>Started: 24/12/2026. Last date: 29/12/2026.</div><div class="pc"><b>Version 3.8</b><br>Form fill-up guide in English, Bengali and Hindi, with fee details.</div><div class="pc"><b>Version 3.7</b><br>Exam form fill-up guide added.</div><div class="pc"><b>Version 3.6</b><br>Board links added next to the bell.</div><div class="pc"><b>Version 3.5.2</b><br>Quiz now moves to the next question by itself. Long press no longer selects text.</div><div class="pc"><b>Version 3.5.1</b><br>Clearer, more natural voice.</div><div class="pc"><b>Version 3.4.2</b><br>The app now speaks what to do on each page.</div><div class="pc"><b>Version 3.5</b><br>Voice guide added. Tap 🔊 to hear a question and its options. Needs the latest app.</div><div class="pc"><b>Version 3.4.1</b><br>Quiz and exam now play Right / Wrong sounds. In the exam, the first answer is final.</div><div class="pc"><b>Version 3.3</b><br>New look for subjects, reading, quiz and exam pages.</div><div class="pc"><b>Version 3.2</b><br>DME: Power Engineering questions have been added.</div><div class="pc"><b>Version 3.1</b><br>Two new departments added: Civil and DEE. Their subjects are coming soon.</div><div class="pc"><b>Version 3.0 is here</b><br>New design, three languages, settings, help and a progress page with report card download.</div><div class="pc"><b>New department</b><br>Architecture with 7 subjects has been added.</div>')}
 function settings(){
   const w=screen(5,'<h2>Settings</h2>');
   const c=el('div','',w,'pc');el('b','Language',c);el('br','',c);
@@ -283,7 +283,6 @@ function study(i){
     q.o.forEach((o,j)=>el('div','ABCDEF'.charAt(j)+') '+o+(j===q.a?' ✅':''),c,j===q.a?'opt ok':'opt'));
     if(q.a<0)el('small','Answer not certain',c)});
   if(s.unlock)btn('🎓 Start Exam',()=>exam(i));
-  if(s.hist)btn('📋 Exam records ('+s.hist.length+')',()=>records(i));
   btn('▶ Start Quiz',()=>{scrollTo(0,0);quiz(i)});btn('← Subjects',panel);
 }
 const when=t=>new Date(t).toLocaleString('en-IN',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:true});
@@ -293,7 +292,7 @@ function ask(s,r,i){
   const field=(p,v)=>{const x=el('input','',c,'in');x.placeholder=p;x.value=v||'';x.maxLength=60;return x};
   const n=field('Your name',r.name),g=field('College name (optional)',r.college),e=el('small','',c);el('br','',c);
   btn('Show report card',()=>{if(!n.value.trim()){e.textContent='Please enter your name.';return}r.name=n.value.trim();r.college=g.value.trim();save();app.textContent='';scrollTo(0,0);card(s,r);
-    btn('Take exam again',()=>exam(i));btn('📋 All exam records',()=>records(i));btn('Subjects',panel)},c);
+    btn('Subjects',panel)},c);
 }
 function card(s,r){
   const c=el('div','',app,'card rc');el('h2','🎓 Report Card',c);el('div','Name: '+(r.name||'Not entered'),c);if(r.college)el('div','College: '+r.college,c);el('div','Subject: '+s.n,c);
@@ -332,6 +331,7 @@ function savePdf(s,r){
   Android.savePdf(btoa(pdf),'Report-'+s.n.replace(/[^A-Za-z0-9]+/g,'-')+'-'+r.start+'.pdf');
 }
 function exam(i){
+  if(!S[i].unlock)return study(i);S[i].unlock=0;save();
   const s=S[i],mix=a=>{for(let n=a.length-1;n>0;n--){const m=Math.floor(Math.random()*(n+1));[a[n],a[m]]=[a[m],a[n]]}return a};
   const list=mix(s.q.filter(q=>q.a>=0)).slice(0,20),picks=[],start=new Date(),end=start.getTime()+15*60000;
   let k=0,clock,tm;
@@ -395,6 +395,9 @@ function speak(k){if(talking)talking.pause();if(get('mcqsound')==='off'||!VOICE[
   try{talking=new Audio('data:audio/mpeg;base64,'+VOICE[k]);const r=talking.play();r&&r.catch(()=>{})}catch(e){}}
 {const P=panel,St=study,Q=quiz,E=exam,K=ask,H=home;
 panel=()=>{P();speak('panel')};study=i=>{St(i);speak('s'+i)};quiz=i=>{Q(i);speak('quiz')};exam=i=>{E(i);speak('exam')};ask=(a,b,c)=>{K(a,b,c);speak('done')};home=()=>{H();if(talking)talking.pause()}}
+try{if(!localStorage.getItem('mcqonce')){S.forEach(s=>s.unlock=0);save();localStorage.setItem('mcqonce','1')}}catch(e){}
+const DUP={"Internet of Things": [23, 32, 33, 34, 35, 36, 46, 48, 49, 52, 55, 57, 59], "Theory of Automata": [30, 45], "Architectural Design-III": [12], "Design of Structure": [25], "Estimating, Costing & Valuation-I": [28, 32, 39, 40], "Architectural Professional Practice": [30, 53]};
+S.forEach(s=>{const d=DUP[s.n];if(d)s.q=s.q.filter((_,i)=>!d.includes(i))});save();
 home();
 const sp=document.getElementById('splash'),hide=()=>{sp.style.opacity=0;setTimeout(()=>sp.remove(),500)};sp.onclick=hide;setTimeout(hide,3200);
 document.addEventListener('contextmenu',e=>{if(!e.target.closest('input,textarea'))e.preventDefault()});
